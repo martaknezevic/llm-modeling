@@ -1,1 +1,1 @@
-# llm-modeling
+# Inquiry Learning with LLM-based Agents: Interactive Inductive Discovery of Mathematical Models
