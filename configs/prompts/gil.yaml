@@ -1,0 +1,37 @@
+defaults:
+  - il
+
+guidance_prompts:
+  action: Continue exploring by writing the next Action step. Do not write text outside of the defined steps. Write only the next Action step.
+  thought: Reason about the new observation by writing the Thought step. Analyze the new observation and reason about the observed change. Do not write text outside of the defined steps. Write only the next Thought step.
+  hypothesis: Based on the above steps, write a Hypothesis for the variable <>. Write the hypothesis as an inline mathematical equation using available variables and only +, -, * and / operators, without any additional text. Do not write text outside of the defined steps. Write only the next Hypothesis step.
+  finish: Write the finish() Action. Do not write anything else, just write the final model of the variable <OUTPUT_VARIABLE> as the argument of the finish Action. Use only available variables and operators (+, -, *, /). Do not write text outside of the finish Action. Do not write other steps.
+  
+  action_guided: Continue exploring by writing the next Action step. Modify only one variable at a time. Do not write text outside of the defined steps. Write only the next Action step.
+  thought_guided: "Reason about the new observation by writing the Thought step. For the content of the Thought step, answer the following questions: What was the change? How did the change affect variable <OUTPUT_VARIABLE>?. Do not write text outside of the defined steps. Write only the next Thought step."
+  thought_guided_conclusion: "Reason about the new observation by writing the Thought step. For the content of the Thought answer the following question: What can you conclude about the underlying equation from the previous observation? Do not write text outside of the defined steps. Write only the next Thought step."
+
+  action_start: Start exploring by writing the next Action step. Do not write text outside of the defined steps. Write only the next Action step.
+  action_guided_start: Start exploring by writing the next Action step and assigning the values to the variables. Do not write text outside of the defined steps. Write only the next Action step.
+
+eval_fit_conclusion: I need to explore more and carefully examine the impact of all variables on the variable <OUTPUT_VARIABLE>.
+correct_hypothesis_conclusion: The hypothesis is correct because all the previous observations fit the hypothesis. I will finish the exploration and write the final equation.
+wrong_hypothesis_format: "This is a wrong hypothesis format. The hypothesis should be written as an inline expression with operators in plain text using only the following operators: +, -, *, / and (), and existing variables."
+wrong_hypothesis_conclusion: "Hypothesis <PREVIOUS_HYPOTHESIS> is wrong cause it does not accurately model all the datapoints. This hypothesis should be discarded."
+
+initial_prompt: |
+  Explore and model the relationship between the variables by alternating between <STEPS> steps. 
+  There are two types of Action:
+  (1) set(<variable1>=<value1>, ...), which assigns values to the variables,
+  (2) finish(<model>), which finishes the exploration and returns the equation that models the dependent variable.
+  Observation returns all the variables after value assignment using the Action set(). <THOUGHT_COMMAND><HYPOTHESIS_COMMAND>
+
+  Each step is written in a new line, followed by ":" and step content, as follows:
+  <step_name>: <step_content> e.g Action: set(X=1, Y=2)
+  
+  <FEW_SHOT_EXAMPLE_DEFINITION><FEW_SHOT_EXAMPLES>
+
+  Now, there are <NUMBER_OF_VARIABLES> variables, <LIST_OF_VARIABLES>, available for exploration. Only these <NUMBER_OF_VARIABLES> variables can be explored during the set() Action.
+  Explore the relationship between the variables in order to find the correct equation that models variable <OUTPUT_VARIABLE> using variables <LIST_OF_VARIABLES_ABBR> based on observations. Model the relationship between the variables using only +, -, *, and / operators. Do not use coefficients in the equation.
+  Do not write text outside of the defined steps. Collect datapoints and find underlying equation.
+  <AGENT_HISTORY><GUIDED_COMMAND>

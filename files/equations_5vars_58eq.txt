@@ -1,0 +1,58 @@
+-A*B*C + D - E
+-A - B + C*D + E
+-A*D/B + E/C
+-A - B*E + C - D
+A - E + C/(B*D)
+-A - B - C*E + D
+-A*C + B - D/E
+-A + B*D/E - C
+-A/D + B + C - E
+A - B*C - D - E
+-A - B + C - D + E
+A - B + C*E - D
+-A/(D*E) + B + C
+A - D - E/(B*C)
+-A - B*D*E + C
+-A + B - C/E + D
+-A*D*E/(B*C)
+-A + B/C - D + E
+-B*D - C + E/A
+-A*E - B*D + C
+-A*B*D + C - E
+-B*E + D + C/A
+A - B - C - D + E
+A*B - C/E + D
+A - D - C*E/B
+B + E - C*D/A
+-A + B*D - C/E
+A/C + B + D + E
+-A - B + C + D - E
+-A - C + D*E/B
+A*B/D + C - E
+A*C + B - D + E
+-B*D - E - C/A
+A + B - C + D - E
+A - B + C + D + E
+A*B*E - C - D
+A*C - E + D/B
+-E - C*D/(A*B)
+-A*B*D - C + E
+-B + D - C/(A*E)
+A*E - B + C - D
+-A*B*E - C*D
+A*B*C*E/D
+-A - B - C/(D*E)
+-A - B + D + E/C
+-A/E + B + C + D
+-C/B + D*E/A
+-A*D*E/B - C
+-A*B*C - D*E
+-A*C + B*E + D
+-A*E - B + C + D
+-A - B - C + E/D
+-A*C/D - B + E
+A/C + B - D/E
+A/(C*D*E) - B
+-C + D - B*E/A
+-C + B*D*E/A
+-A*B*C*E + D

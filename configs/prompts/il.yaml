@@ -1,0 +1,173 @@
+initial_prompt: |
+  Explore and model the relationship between the variables by alternating between <STEPS> steps. 
+  There are two types of Action:
+  (1) set(<variable1>=<value1>, ...), which assigns values to the variables,
+  (2) finish(<model>), which finishes the exploration and returns the equation that models the dependent variable.
+  Observation returns all the variables after value assignment using the Action set(). <THOUGHT_COMMAND><HYPOTHESIS_COMMAND>
+  
+  Each step is written in a new line, followed by ":" and step content, as follows:
+  <step_name>: <step_content> e.g Action: set(X=1, Y=2)
+  
+  <FEW_SHOT_EXAMPLE_DEFINITION><FEW_SHOT_EXAMPLES>
+
+  Now, there are <NUMBER_OF_VARIABLES> variables, <LIST_OF_VARIABLES>, available for exploration. Only these <NUMBER_OF_VARIABLES> variables can be explored during the set() Action.
+  Explore the relationship between the variables in order to find the correct equation that models variable <OUTPUT_VARIABLE> using variables <LIST_OF_VARIABLES_ABBR> based on observations. Model the relationship between the variables using only +, -, *, and / operators. Do not use coefficients in the equation.
+  Do not write text outside of the defined steps. Collect datapoints and find underlying equation.
+  <AGENT_HISTORY>
+  <FINAL_COMMAND> 
+
+final_prompt: |
+  The task is to explore and model the relationship between the variables by alternating between <STEPS> steps. 
+  There are two types of Action:
+  (1) set(<variable1>=<value1>, ...), which assigns values to the variables,
+  (2) finish(<model>), which finishes the exploration and returns the equation that models the dependent variable.
+  Observation returns all the variables after value assignment using the Action set(). <THOUGHT_COMMAND><HYPOTHESIS_COMMAND>
+  
+  Each step is written in a new line, followed by ":" and step content, as follows:
+  <step_name>: <step_content> e.g Action: set(X=1, Y=2)
+  
+  <FEW_SHOT_EXAMPLE_DEFINITION><FEW_SHOT_EXAMPLES>
+
+  Now, there are <NUMBER_OF_VARIABLES> variables, <LIST_OF_VARIABLES>, available for modeling. Only these <NUMBER_OF_VARIABLES> variables can be used in the final equation.
+  Based on the previous steps, find the correct equation that models variable <OUTPUT_VARIABLE> using variables <LIST_OF_VARIABLES>. Model the relationship between the variables using only +, -, *, and / operators. Do not use coefficients in the equation.
+  Do not write text outside of the defined steps. Model the underlying equation.
+  <AGENT_HISTORY>
+  <FINAL_COMMAND> 
+
+il_steps: Action, Observation, Thought and Hypothesis
+aot_steps: Action, Observation and Thought
+ao_steps: Action and Observation
+
+hypothesis_command: Use the Hypothesis step to formulate a hypothesis about the underlying mathematical model. The hypothesis should be formulated as an inline equation using only variables and operators. If the hypothesis is not confirmed, revise it and propose a new one. Each hypothesis should be written as a single mathematical formula.
+thought_command: Use the Thought step to reason and identify how changes in independent variables impact the dependent variable, as well as what the relationships between the variables are. Do not use multiple Thought steps in a row. Each Thought step should be followed by an Action step.
+
+few_shot_example_definition_singular: Here is an example of how to explore and model variable Z based on variables X and Y.
+few_shot_example_definition_plural: Here are examples of how to explore and model variable Z based on variables X and Y.
+
+start_exploration_command: Start the exploration process.
+continue_exploration_command: Continue the process. Do not repeat the same steps as before.
+finish_exploration_command: |
+  Action: finish(<final_equation>)
+
+  Now the exploration is over and you are no longer allowed to collect new datapoints using the set() Action. Finish the task by writing the final equation as an argument of the finish() Action. Use only +, -, * and / operators and available variables in the final equation. Do not write the set Action. Write finish Action!
+
+few_shot_examples_reason: 
+  - "Thought: Let's try setting variable X to 5.
+      Action: set(X=5)
+      Observation: {X: 5, Y: 0, Z: -5}
+      Thought: After setting X to 5, variable Z became -5. Let's decrease X by 2 and set it to 5 - 2 = 3.
+      Action: set(X=3)
+      Observation: {X: 3, Y: 0, Z: -3}
+      Thought: After decreasing X from 5 to 3, variable Z increased from -5 to -3. This indicates that variable Z takes values of -X when Y is zero. Let's explore the impact of variable Y.
+      Action: set(Y=7)
+      Observation: {X: 3, Y: 7, Z: 4}
+      Thought: Increasing variable Y from 0 to 7 increased variable Z from -3 to 4. That is, variable Z increased by 7. Let's try increasing Y by 1, that is setting Y to 8, while keeping X set to 3.
+      Action: set(X=3, Y=8)
+      Observation: {X: 3, Y: 8, Z: 5}
+      Thought: If I increase Y from 7 to 8, Z increases from 4 to 5. An increase of 1 in Y resulted in the same increase in variable Z.
+      Action: finish(Z = Y - X)"
+
+  - "Thought: Let's try setting both X and Y to 1.
+    Action: set(X=1, Y=1)
+    Observation: {X: 1, Y: 1, Z: 1}
+    Thought: After setting X and Y to 1, variable Z became 1. Let's increase X and set it to 2.
+    Action: set(X=2)
+    Observation: {X: 2, Y: 1, Z: 0.5}
+    Thought: Doubling X led to decrease of Z by half. Let's explore the impact of variable Y.
+    Action: set(Y=4)
+    Observation: {X: 2, Y: 4, Z: 2}
+    Thought: Increase of Y from 1 to 4 resulted in Z increasing from 0.5 to 2. If Y is increased by factor of 4, Z is increased by the same factor.
+    Action: set(Y=8)
+    Observation: {X: 2, Y: 8, Z: 4}
+    Thought: Doubling Y, doubled Z as well. Seems like Y and Z are proportional.
+    Action: set(X=3)
+    Observation: {X: 3, Y: 8, Z: 2.67}
+    Thought: Increasing X from 2 to 3 decreased Z from 4 to 2.67 (decreased by 1.33) indicating that Z and X might be inversely proportional.
+    Action: finish(Z = Y / X)"
+
+  
+  - "Thought: Let's try setting X to 8.
+    Action: set(X=8)
+    Observation: {X: 8, Y: 0, Z: 0}
+    Thought: After setting X to 8, variable Z is 0. Let's decrease X to 1.
+    Action: set(X=1)
+    Observation: {X: 1, Y: 0, Z: 0}
+    Thought: After decreasing X from 8 to 1, variable Z remained 0. Let's explore how variable Y impacts Z.
+    Action: set(Y=7)
+    Observation: {X: 1, Y: 7, Z: 7}
+    Thought: Increasing variable Y from 0 to 7 increased variable Z from 0 to 7. That is, variable Z increased by 7. Let's try increasing X, while keeping Y at 7.
+    Action: set(X=3, Y=7)
+    Observation: {X: 3, Y: 7, Z: 21}
+    Thought: Increasing X by 3 times, led to increase in Z from 7 to 21 (by 3 times as well).
+    Action: set(X=4, Y=7)
+    Observation: {X: 4, Y: 7, Z: 28}
+    Thought: Increase of X from 3 to 4 led to increase of Z by 28 - 21 = 7 which is the value of Y. 
+    Action: finish(Z = X * Y)"
+
+
+few_shot_examples_il: 
+  - "Thought: Let's try setting variable X to 5.
+      Action: set(X=5)
+      Observation: {X: 5, Y: 0, Z: -5}
+      Thought: After setting X to 5, variable Z became -5. Let's decrease X by 2 and set it to 5 - 2 = 3.
+      Action: set(X=3)
+      Observation: {X: 3, Y: 0, Z: -3}
+      Thought: After decreasing X from 5 to 3, variable Z increased from -5 to -3. This indicates that variable Z takes values of -X when Y is zero. 
+      Hypothesis: Z = -X
+      Thought: Let's explore the impact of variable Y on Z.
+      Action: set(Y=7)
+      Observation: {X: 3, Y: 7, Z: 4}
+      Thought: Increasing variable Y from 0 to 7 increased variable Z from -3 to 4. That is, variable Z increased by 7.
+      Hypothesis: Z = Y - X
+      Thought: Let's try increasing Y by 1, that is setting Y to 8, while keeping X set to 3.
+      Action: set(X=3, Y=8)
+      Observation: {X: 3, Y: 8, Z: 5}
+      Thought: If I increase Y from 7 to 8, Z increases from 4 to 5. An increase of 1 in Y resulted in the same increase in variable Z. This supports the hypothesis that Z = Y - X.
+      Action: finish(Z = Y - X)"
+
+  - "Thought: Let's try setting both X and Y to 1.
+    Action: set(X=1, Y=1)
+    Observation: {X: 1, Y: 1, Z: 1}
+    Thought: After setting X and Y to 1, variable Z became 1. Let's increase X and set it to 2.
+    Action: set(X=2)
+    Observation: {X: 2, Y: 1, Z: 0.5}
+    Thought: Doubling X led to decrease of Z by half. Let's explore the impact of variable Y.
+    Action: set(Y=4)
+    Observation: {X: 2, Y: 4, Z: 2}
+    Thought: Increase of Y from 1 to 4 resulted in Z increasing from 0.5 to 2. If Y is increased by factor of 4, Z is increased by the same factor.
+    Action: set(Y=8)
+    Observation: {X: 2, Y: 8, Z: 4}
+    Thought: Doubling Y, doubled Z as well. Seems like Y and Z are proportional.
+    Hypothesis: Z = Y / X
+    Action: set(X=3)
+    Observation: {X: 3, Y: 8, Z: 2.67}
+    Thought: Increasing X from 2 to 3 decreased Z from 4 to 2.67 (decreased by 1.33) indicating that Z and X might be inversely proportional. This aligns with the hypothesis that Z = Y / X.
+    Action: finish(Z = Y / X)"  
+
+  - "Thought: Let's try setting X to 8.
+    Action: set(X=8)
+    Observation: {X: 8, Y: 0, Z: 0}
+    Thought: After setting X to 8, variable Z is 0. Let's decrease X to 1.
+    Action: set(X=1)
+    Observation: {X: 1, Y: 0, Z: 0}
+    Thought: After decreasing X from 8 to 1, variable Z remained 0.
+    Hypothesis: Z = 0
+    Thought: Let's explore how variable Y impacts Z.
+    Action: set(Y=7)
+    Observation: {X: 1, Y: 7, Z: 7}
+    Thought: Increasing variable Y from 0 to 7 increased variable Z from 0 to 7. That is, variable Z increased by 7. The initial hypothesis Z = 0 was wrong. Let's try increasing X, while keeping Y at 7.
+    Action: set(X=3, Y=7)
+    Observation: {X: 3, Y: 7, Z: 21}
+    Thought: Increasing X by 3 times, led to increase in Z from 7 to 21 (by 3 times as well).
+    Hypothesis: Z = X * Y
+    Action: set(X=4, Y=7)
+    Observation: {X: 4, Y: 7, Z: 28}
+    Thought: Increase of X from 3 to 4 led to increase of Z by 28 - 21 = 7 which is the value of Y. Seems like variable Z can be modeled as the product of X and Y. This supports the hypothesis.
+    Action: finish(Z = X * Y)"
+
+wrong_variable_name_format: "It is not allowed to set variable <VARIABLE_NAME>. You can only set available variables."
+
+eval_fit_conclusion: I need to explore more and carefully examine the impact of all variables on the variable <OUTPUT_VARIABLE>.
+correct_hypothesis_conclusion: The hypothesis is correct because all the previous observations fit the hypothesis. I will finish the exploration and write the final equation.
+wrong_hypothesis_format: "This is a wrong hypothesis format. The hypothesis should be written as an inline expression with operators in plain text using only the following operators: +, -, *, / and (), and existing variables."
+wrong_hypothesis_conclusion: "Hypothesis <PREVIOUS_HYPOTHESIS> is wrong cause it does not accurately model all the datapoints. This hypothesis should be discarded."

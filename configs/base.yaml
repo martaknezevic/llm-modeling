@@ -1,0 +1,13 @@
+defaults:
+  - env: default
+  - task: inquiry
+  - agent: default
+  - wandb: default
+  - prompts: il
+
+output_dir: "./outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}"
+
+hydra:
+  run:
+    dir: .
+  output_subdir: ./outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}

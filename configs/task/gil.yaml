@@ -1,0 +1,9 @@
+defaults:
+  - inquiry
+
+la1_steps: 2
+la2_steps: 2
+exploration_epochs: 2
+guided_instructions: True
+guided_reasoning: False
+guided_exploration: False

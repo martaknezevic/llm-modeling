@@ -1,0 +1,585 @@
+[
+    {
+        "input_variables": [
+            {
+                "name": "mass",
+                "acronym": "m"
+            },
+            {
+                "name": "molar mass",
+                "acronym": "M"
+            },
+            {
+                "name": "volume",
+                "acronym": "V"
+            }
+        ],
+        "output_variable": {
+            "name": "concentration",
+            "acronym": "c"
+        },
+        "equation": "c = m / M / V",
+        "equation_abstract": "D = A / B / C",
+        "file_path": "prompts/explicitEnvs/concentration.txt"
+    },
+    {
+        "input_variables": [
+            {
+                "name": "initial force",
+                "acronym": "F_i"
+            },
+            {
+                "name": "mass",
+                "acronym": "m"
+            },
+            {
+                "name": "acceleration",
+                "acronym": "a"
+            }
+        ],
+        "output_variable": {
+            "name": "force",
+            "acronym": "F"
+        },
+        "equation": "F = F_i + m * a",
+        "equation_abstract": "D = A + B * C",
+        "file_path": "prompts/explicitEnvs/force_total.txt"
+    },
+    {
+        "input_variables": [
+            {
+                "name": "gravitational force",
+                "acronym": "F_g"
+            },
+            {
+                "name": "frictional force",
+                "acronym": "F_f"
+            },
+            {
+                "name": "distance",
+                "acronym": "d"
+            }
+        ],
+        "output_variable": {
+            "name": "work",
+            "acronym": "W"
+        },
+        "equation": "W = (F_g - F_f) * d",
+        "equation_abstract": "D = (A - B) * C",
+        "file_path": "prompts/explicitEnvs/work_net.txt"
+    },
+    {
+        "input_variables": [
+            {
+                "name": "initial velocity",
+                "acronym": "v_0"
+            },
+            {
+                "name": "acceleration",
+                "acronym": "a"
+            },
+            {
+                "name": "time",
+                "acronym": "t"
+            }
+        ],
+        "output_variable": {
+            "name": "velocity",
+            "acronym": "v"
+        },
+        "equation": "v = v_0 + a * t",
+        "equation_abstract": "D = B + A * C"
+    },
+    {
+        "input_variables": [
+            {
+                "name": "mass",
+                "acronym": "m"
+            },
+            {
+                "name": "gravitational acceleration",
+                "acronym": "g"
+            },
+            {
+                "name": "height",
+                "acronym": "h"
+            }
+        ],
+        "output_variable": {
+            "name": "gravitational potential energy",
+            "acronym": "E"
+        },
+        "equation": "E = m * g * h",
+        "equation_abstract": "D = A * B * C",
+        "file_path": "prompts/explicitEnvs/force_gravitational.txt"
+    },
+    {
+        "input_variables": [
+            {
+                "name": "charge",
+                "acronym": "q"
+            },
+            {
+                "name": "electric field",
+                "acronym": "E"
+            },
+            {
+                "name": "distance",
+                "acronym": "d"
+            }
+        ],
+        "output_variable": {
+            "name": "potential energy",
+            "acronym": "U"
+        },
+        "equation": "U = q * E * d",
+        "equation_abstract": "w = x * y * z",
+        "file_path": "prompts/explicitEnvs/potential_energy.txt"
+    },
+    {
+        "input_variables": [
+            {
+                "name": "initial voltage",
+                "acronym": "U_i"
+            },
+            {
+                "name": "current",
+                "acronym": "I"
+            },
+            {
+                "name": "resistance",
+                "acronym": "R"
+            }
+        ],
+        "output_variable": {
+            "name": "voltage drop",
+            "acronym": "U"
+        },
+        "equation": "U = U_i - I * R",
+        "equation_abstract": "D = A - B * C",
+        "file_path": "prompts/explicitEnvs/voltage_drop.txt"
+    },
+    {
+        "input_variables": [
+            {
+                "name": "current",
+                "acronym": "I"
+            },
+            {
+                "name": "resistance",
+                "acronym": "R"
+            }
+        ],
+        "output_variable": {
+            "name": "voltage",
+            "acronym": "U"
+        },
+        "equation": "U = I * R",
+        "equation_abstract": "C = A * B",
+        "file_path": "prompts/explicitEnvs/ohm_law.txt"
+    },
+    {
+        "input_variables": [
+            {
+                "name": "force",
+                "acronym": "F"
+            },
+            {
+                "name": "frictional force",
+                "acronym": "F_fr"
+            },
+            {
+                "name": "mass",
+                "acronym": "m"
+            }
+        ],
+        "output_variable": {
+            "name": "acceleration",
+            "acronym": "a"
+        },
+        "equation": "a = (F - F_fr) / m",
+        "equation_abstract": "D = (A - B) / C",
+        "file_path": "prompts/explicitEnvs/acceleration_net.txt"
+    },
+    {
+        "input_variables": [
+            {
+                "name": "initial quantity",
+                "acronym": "N_initial"
+            },
+            {
+                "name": "rate",
+                "acronym": "r"
+            },
+            {
+                "name": "time",
+                "acronym": "t"
+            }
+        ],
+        "output_variable": {
+            "name": "quantity",
+            "acronym": "N"
+        },
+        "equation": "N = N_initial - r * t",
+        "equation_abstract": "D = C - B * A",
+        "file_path": "prompts/explicitEnvs/quantity_decay.txt"
+    },
+    {
+        "input_variables": [
+            {
+                "name": "mass",
+                "acronym": "m"
+            },
+            {
+                "name": "acceleration",
+                "acronym": "a"
+            }
+        ],
+        "output_variable": {
+            "name": "force",
+            "acronym": "F"
+        },
+        "equation": "F = m * a",
+        "equation_abstract": "z = x * y",
+        "file_path": "prompts/explicitEnvs/force_basic.txt"
+    },
+    {
+        "input_variables": [
+            {
+                "name": "force",
+                "acronym": "F"
+            },
+            {
+                "name": "displacement",
+                "acronym": "s"
+            }
+        ],
+        "output_variable": {
+            "name": "work",
+            "acronym": "W"
+        },
+        "equation": "W = F * s",
+        "equation_abstract": "y = x_1 * x_2",
+        "file_path": "prompts/explicitEnvs/work_basic.txt"
+    },
+    {
+        "input_variables": [
+            {
+                "name": "amount of substance",
+                "acronym": "n"
+            },
+            {
+                "name": "gas constant",
+                "acronym": "R"
+            },
+            {
+                "name": "temperature",
+                "acronym": "T"
+            },
+            {
+                "name": "volume",
+                "acronym": "V"
+            }
+        ],
+        "output_variable": {
+            "name": "pressure",
+            "acronym": "p"
+        },
+        "equation": "p = n * R * T / V",
+        "equation_abstract": "E = A * B * C / D",
+        "file_path": "prompts/explicitEnvs/ideal_gas_pressure.txt"
+    },
+    {
+        "input_variables": [
+            {
+                "name": "molar concentration",
+                "acronym": "M"
+            },
+            {
+                "name": "gas constant",
+                "acronym": "R"
+            },
+            {
+                "name": "temperature",
+                "acronym": "T"
+            }
+        ],
+        "output_variable": {
+            "name": "osmotic pressure",
+            "acronym": "π"
+        },
+        "equation": "π = M * R * T",
+        "equation_abstract": "y = x_1 * x_2 * x_3"
+    },
+    {
+        "input_variables": [
+            {
+                "name": "enthalpy change",
+                "acronym": "ΔH"
+            },
+            {
+                "name": "temperature",
+                "acronym": "T"
+            },
+            {
+                "name": "entropy change",
+                "acronym": "ΔS"
+            }
+        ],
+        "output_variable": {
+            "name": "Gibbs free energy change",
+            "acronym": "ΔG"
+        },
+        "equation": "ΔG = ΔH - T * ΔS",
+        "equation_abstract": "D = B - A * C"
+    },
+    {
+        "input_variables": [
+            {
+                "name": "mass change",
+                "acronym": "Δm"
+            },
+            {
+                "name": "speed of light",
+                "acronym": "c"
+            }
+        ],
+        "output_variable": {
+            "name": "energy change",
+            "acronym": "ΔE"
+        },
+        "equation": "ΔE = Δm * c^2",
+        "equation_abstract": "C = A * B^2"
+    },
+    {
+        "input_variables": [
+            {
+                "name": "initial position",
+                "acronym": "s0"
+            },
+            {
+                "name": "initial velocity",
+                "acronym": "v0"
+            },
+            {
+                "name": "time",
+                "acronym": "t"
+            },
+            {
+                "name": "acceleration",
+                "acronym": "a"
+            }
+        ],
+        "output_variable": {
+            "name": "position",
+            "acronym": "s"
+        },
+        "equation": "s = s0 + v0 * t + 0.5 * a * t^2",
+        "equation_abstract": "E = A + B * C + 0.5 * D * C^2"
+    },
+    {
+        "input_variables": [
+            {
+                "name": "velocity",
+                "acronym": "v"
+            },
+            {
+                "name": "radius",
+                "acronym": "r"
+            }
+        ],
+        "output_variable": {
+            "name": "centripetal acceleration",
+            "acronym": "ac"
+        },
+        "equation": "ac = v^2 / r",
+        "equation_abstract": "C = A^2 / B"
+    },
+    {
+        "input_variables": [
+            
+            {
+                "name": "time interval",
+                "acronym": "Δt"
+            },
+            {
+                "name": "mass",
+                "acronym": "m"
+            },
+            {
+                "name": "change in velocity",
+                "acronym": "Δv"
+            }
+        ],
+        "output_variable": {
+                "name": "force",
+                "acronym": "F"
+            },
+        "equation": "F = m * Δv / Δt",
+        "equation_abstract": "D = A * B / C"
+
+    },
+    {
+        "input_variables": [
+            {
+                "name": "initial angular velocity",
+                "acronym": "ω0"
+            },
+            {
+                "name": "angular acceleration",
+                "acronym": "α"
+            },
+            {
+                "name": "time",
+                "acronym": "t"
+            }
+        ],
+        "output_variable": {
+            "name": "angular velocity",
+            "acronym": "ω"
+        },
+        "equation": "ω = ω0 + α * t",
+        "equation_abstract": "D = C + A * B"
+    },
+    {
+        "input_variables": [
+            {
+                "name": "gravitational constant",
+                "acronym": "G"
+            },
+            {
+                "name": "mass 1",
+                "acronym": "m1"
+            },
+            {
+                "name": "mass 2",
+                "acronym": "m2"
+            },
+            {
+                "name": "distance between masses",
+                "acronym": "r"
+            }
+        ],
+        "output_variable": {
+            "name": "gravitational potential energy",
+            "acronym": "Ug"
+        },
+        "equation": "Ug = - (G * m1 * m2) / r",
+        "equation_abstract": "E = - (A * B * C) / D"
+    },
+    {
+        "input_variables": [
+            {
+                "name": "gravitational constant",
+                "acronym": "G"
+            },
+            {
+                "name": "mass",
+                "acronym": "m"
+            },
+            {
+                "name": "distance from mass",
+                "acronym": "r"
+            }
+        ],
+        "output_variable": {
+            "name": "gravitational potential",
+            "acronym": "Vg"
+        },
+        "equation": "Vg = - (G * m) / r",
+        "equation_abstract": "D = - (A * B) / C"
+    },
+    {
+        "input_variables": [
+            {
+                "name": "reference pressure (surface pressure)",
+                "acronym": "P_0"
+            },
+            {
+                "name": "fluid density",
+                "acronym": "ρ"
+            },
+            {
+                "name": "gravitational acceleration",
+                "acronym": "g"
+            },
+            {
+                "name": "depth",
+                "acronym": "h"
+            }
+        ],
+        "output_variable": {
+            "name": "pressure at depth",
+            "acronym": "P"
+        },
+        "equation": "P = P_0 + ρ * g * h",
+        "equation_abstract": "D = A + B * C * D"
+    },
+    {
+        "input_variables": [
+            {
+                "name": "fluid density",
+                "acronym": "ρ"
+            },
+            {
+                "name": "flow velocity",
+                "acronym": "v"
+            },
+            {
+                "name": "characteristic length (e.g., pipe diameter)",
+                "acronym": "D"
+            },
+            {
+                "name": "dynamic viscosity",
+                "acronym": "η"
+            }
+        ],
+        "output_variable": {
+            "name": "Reynolds number",
+            "acronym": "Re"
+        },
+        "equation": "Re = (ρ * v * D) / η",
+        "equation_abstract": "E = A * D * C / B"
+    },
+    {
+        "input_variables": [
+            {
+                "name": "resistivity of the material",
+                "acronym": "ρ"
+            },
+            {
+                "name": "length of the conductor",
+                "acronym": "ℓ"
+            },
+            {
+                "name": "cross-sectional area",
+                "acronym": "A"
+            }
+        ],
+        "output_variable": {
+            "name": "electrical resistance",
+            "acronym": "R"
+        },
+        "equation": "R = (ρ * ℓ) / A",
+        "equation_abstract": "D = A * C / B"
+    },
+    {
+        "input_variables": [
+            {
+                "name": "applied force",
+                "acronym": "F_app"
+            },
+            {
+                "name": "frictional force",
+                "acronym": "F_f"
+            }
+
+        ],
+        "output_variable": {
+            "name": "net force",
+            "acronym": "F_net"
+        },
+        "equation": "F_net = F_app - F_f",
+        "equation_abstract": "C = A - B"
+    }
+]

@@ -1,0 +1,4 @@
+defaults:
+  - inquiry
+
+inquiry: False

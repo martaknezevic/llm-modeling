@@ -1,0 +1,57 @@
+defaults:
+  - il
+
+initial_prompt: |
+  Explore and model the relationship between the variables by alternating between <STEPS> steps. 
+  There are two types of Action:
+  (1) set(<variable1>=<value1>, ...), which assigns values to the variables,
+  (2) finish(<model>), which finishes the exploration and returns the equation that models the dependent variable.
+  Observation returns all the variables after value assignment using the Action set(). <THOUGHT_COMMAND><HYPOTHESIS_COMMAND>
+  
+  Each step is written in a new line, followed by ":" and step content, as follows:
+  <step_name>: <step_content> e.g Action: set(X=1, Y=2)
+  
+  <FEW_SHOT_EXAMPLE_DEFINITION><FEW_SHOT_EXAMPLES>
+
+  Now, there are <NUMBER_OF_VARIABLES> variables, <LIST_OF_VARIABLES>, available for exploration. Only these <NUMBER_OF_VARIABLES> variables can be explored during the set() Action.
+  Explore the relationship between the variables in order to find the correct equation that models variable <OUTPUT_VARIABLE> using variables <LIST_OF_VARIABLES_ABBR> based on observations. 
+  Do not write text outside of the defined steps. Collect datapoints and find underlying equation. 
+  <AGENT_HISTORY>
+  <FINAL_COMMAND> 
+
+final_prompt: |
+  The task is to explore and model the relationship between the variables by alternating between <STEPS> steps. 
+  There are two types of Action:
+  (1) set(<variable1>=<value1>, ...), which assigns values to the variables,
+  (2) finish(<model>), which finishes the exploration and returns the equation that models the dependent variable.
+  Observation returns all the variables after value assignment using the Action set(). <THOUGHT_COMMAND><HYPOTHESIS_COMMAND>
+  
+  Each step is written in a new line, followed by ":" and step content, as follows:
+  <step_name>: <step_content> e.g Action: set(X=1, Y=2)
+  
+  <FEW_SHOT_EXAMPLE_DEFINITION><FEW_SHOT_EXAMPLES>
+
+  Now, there are <NUMBER_OF_VARIABLES> variables, <LIST_OF_VARIABLES>, available for modeling. Only these <NUMBER_OF_VARIABLES> variables can be used in the final equation.
+  Based on the previous steps, find the correct equation that models variable <OUTPUT_VARIABLE> using variables <LIST_OF_VARIABLES>.
+  Do not write text outside of the defined steps. Model the underlying equation.
+  <AGENT_HISTORY>
+  <FINAL_COMMAND> 
+
+il_steps: Action, Observation, Thought and Hypothesis
+aot_steps: Action, Observation and Thought
+ao_steps: Action and Observation
+
+hypothesis_command: Use the Hypothesis step to formulate a hypothesis about the underlying mathematical model. The hypothesis should be formulated as an inline equation using only variables and operators. If the hypothesis is not confirmed, revise it and propose a new one. Each hypothesis should be written as a single mathematical formula.
+thought_command: Use the Thought step to reason and identify how changes in independent variables impact the dependent variable, as well as what the relationships between the variables are. Do not use multiple Thought steps in a row. Each Thought step should be followed by an Action step.
+
+few_shot_example_definition_singular: Here is an example of how to explore and model variable Z based on variables X and Y.
+few_shot_example_definition_plural: Here are examples of how to explore and model variable Z based on variables X and Y.
+
+start_exploration_command: Start the exploration process.
+continue_exploration_command: Continue the process. Do not repeat the same steps as before.
+finish_exploration_command: |
+  Action: finish(<final_equation>)
+
+  Now the exploration is over and you are no longer allowed to collect new datapoints using the set() Action. Finish the task by writing the final equation as an argument of the finish() Action. Do not write the set Action. Write finish Action!
+
+wrong_variable_name_format: "It is not allowed to set variable <VARIABLE_NAME>. You can only set available variables."

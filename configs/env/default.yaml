@@ -1,0 +1,10 @@
+equation: "A + B + C"
+input_variables:
+  - A
+  - B
+  - C
+
+input_variables_abbr: null
+output_variable: D
+output_variable_abbr: null
+abstract: True
